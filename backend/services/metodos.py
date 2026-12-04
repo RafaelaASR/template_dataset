@@ -33,7 +33,7 @@ from sklearn.linear_model import HuberRegressor
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import PolynomialFeatures, StandardScaler
 from sklearn.linear_model import SGDRegressor
-
+from sklearn.ensemble import HistGradientBoostingRegressor
 
 # -----------------------------------------------
 # MÉTODOS - adicione o método de treino e teste abaixo
@@ -70,7 +70,7 @@ def gradient_boosting_teste(x_teste, y_teste, gb_model):
 
 def kernel_ridge_treino(x_train, y_train, parametros=None):
     # Valores padrão: alpha, kernel, gamma
-    p = [0.001, 'rbf', 0.3]  
+    p = [0.1, 'linear', None]  
     
     if parametros:
         p = list(parametros) + p[len(parametros):]
@@ -212,6 +212,7 @@ def bayesian_ridge_teste(x_teste, y_teste, modelo):
 # ----
 
 def ridge_treino(x_train, y_train, parametros=None):
+    # p = [1, True, True, None, 0.0001, 'auto', False]
     p = [1, True, True, None, 0.0001, 'auto', False]
 
     if parametros:
@@ -227,7 +228,7 @@ def ridge_treino(x_train, y_train, parametros=None):
         tol = p[4],
         solver = p[5],
         positive = p[6]
-    )
+     )
     rid_model.fit(x_train, y_train)
     return rid_model
 
@@ -243,7 +244,8 @@ def ridge_teste(x_teste, y_teste, rid_model):
 def random_forest_treino(x_train, y_train, parametros=None):
     # Ordem no TXT: n_estimators, max_depth, min_samples_split, min_samples_leaf, max_features.
     if parametros is None:
-        parametros = [80, 0, 2, 1, 1.0]
+        #parametros = [80, 0, 2, 1, 1.0]
+        parametros = [120, 26, 72, 18, 0.7]
     if len(parametros) != 5:
         raise ValueError("Random Forest: informe os 5 valores na ordem indicada.")
 
@@ -294,8 +296,6 @@ def extra_trees_teste(x_teste, y_teste, et_model):
 # -----------------------------------------------
 # Enzo
 # -----------------------------------------------
-# LASSO-DatasetBoston
-# Parametros: alpha, max_iter, grau_polinomial
 
 def lasso_treino(x_train, y_train, parametros=None):
     p = [1.0, 1000, 1]
@@ -371,25 +371,29 @@ def svr_teste(x_teste, y_teste, svr_model):
     return metricas("SVR", y_teste, y_pred)
 
 
-
 # -----------------------------------------------
 # João Pedro
 # -----------------------------------------------
 
-def bagging_treino(x_train, y_train, config):
+def bagging_treino(x_train, y_train, parametros=None):
+    p = [10, 1.0, 42]
+    
+    if parametros:
+        p = list(parametros) + p[len(parametros):]
+    
     bagging_model = BaggingRegressor(
-        n_estimators=int(config["n_estimators"]),
-        max_features=config["max_features"],
-        random_state=42,
+        n_estimators=p[0],
+        max_features=p[1],
+        random_state=p[2],
         n_jobs=-1
     )
+
     bagging_model.fit(x_train, y_train)
     return bagging_model
 
 def bagging_teste(x_teste, y_teste, bagging_model):
     y_pred = bagging_model.predict(x_teste)
-    return metricas("BAGGING",y_teste,y_pred)
-
+    return metricas("BAGGING", y_teste, y_pred)
 
 
 # -----------------------------------------------
@@ -423,7 +427,7 @@ def knn_teste(x_teste, y_teste, knn_model):
 
 
 # -----------------------------------------------
-# Paulo
+# Pedro Henrique
 # -----------------------------------------------
 
 def huber_regressor_treino(x_train, y_train, parametros=None):
@@ -456,8 +460,10 @@ def huber_regressor_teste(x_teste, y_teste, huber_model):
     return metricas("HUBER REGRESSOR", y_teste, y_pred)
 
 
+# -----------------------------------------------
+# Vinicius Oliveira
+# -----------------------------------------------
 
-#Vinicius Olv
 def sgd_regressor_treino(x_train, y_train, parametros=None):
    
     p = [0.0001, 1000, 0.0001, 0.0005, 0, 4]
@@ -486,3 +492,28 @@ def sgd_regressor_teste(x_teste, y_teste, sgd_model):
     return metricas("SGD REGRESSOR", y_teste, y_pred)
 
 
+# -----------------------------------------------
+# Maria Renatha
+# -----------------------------------------------
+
+def hist_gradient_boosting_treino(x_train, y_train, parametros=None):
+    p = [0.1, 100, 31, 20, 0.0, 42]
+
+    if parametros:
+        p = list(parametros) + p[len(parametros):]
+
+    hgb_model = HistGradientBoostingRegressor(
+        learning_rate=p[0],
+        max_iter=int(p[1]),
+        max_leaf_nodes=int(p[2]),
+        min_samples_leaf=int(p[3]),
+        l2_regularization=p[4],
+        random_state=int(p[5])
+    )
+
+    hgb_model.fit(x_train, y_train)
+    return hgb_model
+
+def hist_gradient_boosting_teste(x_teste, y_teste, hgb_model):
+    y_pred = hgb_model.predict(x_teste)
+    return metricas("HIST GRADIENT BOOSTING", y_teste, y_pred)

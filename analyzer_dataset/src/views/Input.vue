@@ -9,6 +9,7 @@ const custom = ref(false);
 const parametros = ref(null);
 const emits = defineEmits(['update:result', 'update:loading', 'update:methods'])
 const isLoading = ref(false);
+const aberto = defineModel('aberto', { type: Boolean, default: true })
 
 const error = ref('')
 const status = ref('idle')
@@ -44,10 +45,20 @@ async function executar() {
 </script>
 
 <template>
-  <div class="layout">
-    <aside class="sidebar d-flex flex-column">
+  <div class="layout" :class="{ 'layout--fechado': !aberto }">
+    <v-btn
+      icon="mdi-menu"
+      :aria-label="aberto ? 'Ocultar barra lateral' : 'Mostrar barra lateral'"
+      :aria-expanded="aberto"
+      variant="text"
+      size="small"
+      class="btn-toggle"
+      @click="aberto = !aberto"
+    />
+
+    <aside class="sidebar" :inert="!aberto">
       <div class="d-flex align-center ga-2 text-body-2 font-weight-bold">
-        <v-icon icon="mdi-tune" size="16" /><span>Configuração</span>
+        <span>Configuração</span>
       </div>
 
       <v-file-upload
@@ -156,7 +167,6 @@ async function executar() {
   color: #fff;
   width: 100%;
   height: 100%;
-  padding: 5px;
   font-weight: 700;
 }
 
@@ -164,6 +174,16 @@ async function executar() {
   color: #fff;
   font-weight: 700;
   font-size: 13px;
+}
+
+.layout--fechado .sidebar {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-16px);
+  transition:
+    opacity 0.15s ease,
+    transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0s 0.35s;
 }
 
 .upload-box :deep(.v-file-upload-items),
@@ -193,7 +213,7 @@ async function executar() {
   display: flex !important;
   min-height: 0 !important;
   height: auto !important;
-  padding: 14px 12px !important;
+  padding: 9px 12px !important;
   background: transparent !important;
   border: 1px dashed rgba(213, 18, 231, 0.664) !important;
   border-radius: 6px;
@@ -226,17 +246,19 @@ async function executar() {
   color: #ffffff;
 }
 
-.custom-width{
+.custom-width {
   margin-bottom: 10px;
 }
 
 .custom-width :deep(.v-field__input) {
-  min-height: 56px;
-  font-size: 1rem;
+  min-height: 40px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  font-size: 0.875rem;
 }
 
 .btn-executar{
-  background-color: #861da2;
+  background-color: #861DA2;
   margin-bottom: 10px;
 }
 
@@ -245,7 +267,32 @@ async function executar() {
     font-weight: 700;
 }
 
-.layout :deep(.v-btn__prepend) {
-  margin-inline-end: 12px;
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 266px;
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+  transition:
+    opacity 0.25s ease 0.1s,
+    transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0s;
+}
+
+.btn-toggle {
+  display: grid;
+  margin: 0 auto 8px 0;
+}
+
+.coluna-sidebar {
+  width: 300px;
+  flex-shrink: 0;
+  overflow: hidden;
+  transition: width 0.2s ease;
+}
+
+.coluna-sidebar.fechada {
+  width: 10px;
 }
 </style>
