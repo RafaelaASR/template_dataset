@@ -186,5 +186,11 @@ Use `sudo docker compose up --build` ou siga o passo de adicionar o usuário ao 
 **Docker não inicia no Windows**
 Confirme que a virtualização está ativada na BIOS e que o WSL 2 está instalado (`wsl --install` no PowerShell como administrador).
 
+**`npm` não é reconhecido ou `npm install` não funciona (Windows)**
+Feche e abra o editor de código (ou o terminal) novamente, para que ele
+reconheça o Node.js recém-instalado. Se aparecer o erro de execução de
+scripts desabilitada, execute uma vez:
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+
 **Frontend demora a iniciar**
 É normal na primeira execução, pois o `npm install` roda dentro do container. Acompanhe com `docker compose logs -f frontend`.
