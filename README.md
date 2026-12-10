@@ -59,7 +59,6 @@ Depois, saia da sessão e entre novamente.
 
 ```bash
 git clone <URL_DO_REPOSITORIO>
-cd <NOME_DA_PASTA>
 ```
 
 **4. Suba os containers**
@@ -105,7 +104,6 @@ Aguarde até o ícone da baleia indicar que o Docker está em execução.
 
 ```powershell
 git clone <URL_DO_REPOSITORIO>
-cd <NOME_DA_PASTA>
 ```
 
 **4. Suba os containers**
@@ -167,7 +165,6 @@ cd analyzer_dataset
 npm install
 npm run dev
 ```
-
 ---
 
 ## Como usar
@@ -177,18 +174,6 @@ npm run dev
 3. (Opcional) Marque **Personalizada** e envie um arquivo `.txt` com os parâmetros.
 4. Defina o percentual de **Teste** (padrão: 20%).
 5. Clique em **Executar** e acompanhe os resultados na tela.
-
-## Comandos úteis
-
-Nos exemplos abaixo, se você usa o Compose antigo no Linux, troque `docker compose` por `docker-compose`.
-
-| Ação                              | Comando                              |
-|-----------------------------------|--------------------------------------|
-| Subir em segundo plano            | `docker compose up -d`               |
-| Ver logs                          | `docker compose logs -f`             |
-| Ver logs só do backend            | `docker compose logs -f backend`     |
-| Reconstruir após mudar dependências | `docker compose up --build`        |
-| Parar e remover containers        | `docker compose down`                |
 
 ## Problemas comuns
 
